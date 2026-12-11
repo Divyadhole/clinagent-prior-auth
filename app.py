@@ -6,6 +6,15 @@ import gradio as gr
 from clinagent import config
 from clinagent.graph import run
 
+try:  # Hugging Face ZeroGPU expects at least one @spaces.GPU function; the app itself runs on CPU
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_placeholder():
+        return True
+except ImportError:
+    pass
+
 CASES = ([json.loads(l) for l in config.CASES_PATH.read_text().splitlines()]
          if config.CASES_PATH.exists() else [])
 ICON = {"met": "✅", "not_met": "❌", "missing": "⚠️"}
