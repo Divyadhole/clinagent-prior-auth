@@ -43,9 +43,9 @@ with gr.Blocks(title="ClinAgent") as demo:
             order = gr.Textbox(label="Order")
             note = gr.Textbox(label="Clinical note", lines=10)
             btn = gr.Button("Review", variant="primary")
-        with gr.Column():
+        with gr.Column(scale=2):
             result = gr.Markdown()
-        with gr.Column(scale=0.6):
+        with gr.Column(scale=1):
             trace = gr.Markdown()
     pick.change(load_case, pick, [order, note])
     btn.click(review, [order, note], [result, trace])

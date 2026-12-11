@@ -10,7 +10,7 @@ POLICY_DIR = DATA / "policies"
 CHUNKS_PATH = DATA / "chunks.jsonl"
 CASES_PATH = DATA / "cases.jsonl"
 
-LLM_MODEL = os.getenv("LLM_MODEL", "anthropic:claude-sonnet-5-5")  # any langchain init_chat_model id
+LLM_MODEL = os.getenv("LLM_MODEL", "google_genai:gemini-3.5-flash-lite")  # any langchain init_chat_model id
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")  # 384-dim
 RERANK_MODEL = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-base")
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
