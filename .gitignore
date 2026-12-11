@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/policies/*.pdf
+data/chunks.jsonl
+reports/results.jsonl

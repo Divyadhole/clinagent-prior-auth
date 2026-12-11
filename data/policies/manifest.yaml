@@ -1,0 +1,28 @@
+# Download each public policy PDF into this folder with the filename on the left.
+# CMS NCDs: https://www.cms.gov/medicare-coverage-database (search the NCD number, use "Print/Export" -> PDF)
+# Commercial policies: payer public policy sites (e.g. Aetna Clinical Policy Bulletins, UHC medical policies).
+# Add a second version of one policy (version: 2, newer effective_date) to test policy-version traps.
+ncd_240_4_cpap.pdf:
+  service: cpap
+  policy_id: CMS-NCD-240.4
+  payer: CMS
+  version: 1
+  effective_date: "see PDF"
+ncd_240_2_home_oxygen.pdf:
+  service: home_oxygen
+  policy_id: CMS-NCD-240.2
+  payer: CMS
+  version: 1
+  effective_date: "see PDF"
+lumbar_mri_imaging_guideline.pdf:
+  service: mri_lumbar
+  policy_id: COMMERCIAL-LSPINE-MRI
+  payer: commercial
+  version: 1
+  effective_date: "see PDF"
+glp1_weight_management_policy.pdf:
+  service: glp1_weight
+  policy_id: COMMERCIAL-GLP1-WM
+  payer: commercial
+  version: 1
+  effective_date: "see PDF"
