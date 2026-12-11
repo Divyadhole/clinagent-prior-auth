@@ -66,7 +66,47 @@ The results go to `reports/eval_report.md`.
 
 ## Results
 
-_Run `python -m eval.run_eval` and paste in the table from `reports/eval_report.md`._
+Full system (`full` variant), 48 synthetic PA requests, 1 run per case. LLM: `gemini-3.5-flash-lite` (free tier). Retrieval: Pinecone + BM25 + bge-reranker over 135 chunks from 4 policy documents.
+
+| Metric | Result |
+|---|---|
+| **Strict task success** | **81%** (39/48), 95% bootstrap CI 69–92% |
+| Decision accuracy | 90% |
+| Criterion-level accuracy | 97% |
+| Grounded (all citations valid and verbatim) | 81% |
+| Latency p50 / p95 | 10.0 s / 47.5 s |
+| Avg Policy Reviewer passes (Judge loop) | 1.62 |
+
+**By service**
+
+| CPAP | Home oxygen | Lumbar MRI | GLP-1 |
+|---|---|---|---|
+| 11/12 | 7/12 | 12/12 | 10/12 |
+
+**By difficulty**
+
+| Clean | Policy exception | Missing docs | Near threshold | Not met |
+|---|---|---|---|---|
+| 73% | 83% | 75% | 100% | 100% |
+
+**Failure taxonomy (9 failed cases, first-fault attribution)**
+
+| Failure mode | Count | What happened |
+|---|---|---|
+| `citation_error` | 3 | Correct decision, but a citation was missing, not retrieved, or evidence was not a verbatim quote |
+| `decision_rule_error` | 3 | All criteria labeled correctly, but the final decision did not follow the rule (all home oxygen) |
+| `extraction_miss` | 3 | Evidence was in the note but the agent marked the criterion as missing |
+
+A further 3 cases passed even though the Judge still had open issues after the maximum number of revision loops.
+
+**Findings**
+- Near-threshold and clear not-met cases were solved perfectly. Most errors were in grounding and in applying the final decision rule, not in clinical reasoning.
+- The output is **non-deterministic**: `home_oxygen-013` failed with a `decision_rule_error` in the evaluation run but was fully correct when rerun alone. The Gemini model ignores `temperature=0`.
+
+**Limitations**
+- Only one run per case. Use `--repeats 3` to report mean ± std and the cases that flip between runs.
+- Only the `full` variant was run, so there is no baseline comparison or McNemar p-value yet. Run `--variants single_no_rag single_rag multi_no_judge full` for the ablation.
+- The cases are synthetic and template-based, and the criteria are simplified encodings of each policy. Not validated on real clinical data.
 
 ## Roadmap
 - Policy-version trap cases (v1 and v2 of the same policy)
