@@ -13,3 +13,4 @@ scipy
 gradio>=4
 python-dotenv
 pytest
+langchain-google-genai

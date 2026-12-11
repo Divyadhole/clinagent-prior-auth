@@ -6,7 +6,7 @@ Reads data/policies/manifest.yaml for per-file metadata.
 import json
 import re
 
-import fitz  # PyMuPDF
+import pymupdf
 import yaml
 
 from clinagent import config
@@ -36,7 +36,7 @@ def blocks(text: str):
 
 
 def chunk_pdf(path, meta):
-    text = "\n".join(p.get_text() for p in fitz.open(path))
+    text = "\n".join(p.get_text() for p in pymupdf.open(path))
     chunks, cur, cur_head = [], "", ""
     for head, blk in blocks(text):
         if cur and (head != cur_head or len(cur) + len(blk) > MAX_CHARS):
@@ -69,7 +69,7 @@ def main():
     emb = SentenceTransformer(config.EMBED_MODEL)
     pc = Pinecone(api_key=config.PINECONE_API_KEY)
     if config.PINECONE_INDEX not in pc.list_indexes().names():
-        pc.create_index(config.PINECONE_INDEX, dimension=emb.get_sentence_embedding_dimension(),
+        pc.create_index(config.PINECONE_INDEX, dimension=emb.get_embedding_dimension(),
                         metric="cosine", spec=ServerlessSpec(cloud="aws", region="us-east-1"))
     index = pc.Index(config.PINECONE_INDEX)
     vecs = emb.encode([c["text"] for c in all_chunks], normalize_embeddings=True, batch_size=32)

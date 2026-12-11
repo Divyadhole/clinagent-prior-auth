@@ -37,12 +37,12 @@ PA request ─► Planner ─► Retriever ─► Clinical Reasoner ─► Polic
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env               # add ANTHROPIC_API_KEY, PINECONE_API_KEY, LANGSMITH_API_KEY
+cp .env.example .env               # add GOOGLE_API_KEY, PINECONE_API_KEY, LANGSMITH_API_KEY
 # 1. download policy PDFs listed in data/policies/manifest.yaml
 python -m clinagent.rag.ingest     # chunk + index
 python data/gen_cases.py           # 48 synthetic cases with gold labels (already committed)
 python -m eval.retrieval_eval      # Recall@5 / MRR with vs without rerank (needs data/qrels.jsonl)
-python -m eval.run_eval --limit 8  # smoke run; drop --limit for the full ablation
+python -m eval.run_eval --limit 8  # smoke run; drop --limit for the full ablation; add --repeats 3 for variance
 python app.py                      # local demo
 pytest -q                          # offline tests
 ```
