@@ -8,6 +8,8 @@ app_file: app.py
 
 A **LangGraph** multi-agent system that reviews prior authorization (PA) requests against CMS and payer coverage policies. It answers **Approve / Pend (missing info) / Refer to human** for each request, and every criterion is cited to a policy chunk. It never auto-denies.
 
+**🚀 Live demo:** https://huggingface.co/spaces/Divyadhole/clinagent
+
 > Synthetic data only. Decision support, not a coverage determination.
 
 ## Architecture
