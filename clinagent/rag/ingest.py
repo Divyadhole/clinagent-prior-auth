@@ -66,7 +66,7 @@ def main():
     if not config.PINECONE_API_KEY:
         print("PINECONE_API_KEY not set: local-only index (retriever falls back to in-memory dense)."); return
     from pinecone import Pinecone, ServerlessSpec
-    emb = SentenceTransformer(config.EMBED_MODEL)
+    emb = SentenceTransformer(config.EMBED_MODEL, device="cpu")
     pc = Pinecone(api_key=config.PINECONE_API_KEY)
     if config.PINECONE_INDEX not in pc.list_indexes().names():
         pc.create_index(config.PINECONE_INDEX, dimension=emb.get_embedding_dimension(),

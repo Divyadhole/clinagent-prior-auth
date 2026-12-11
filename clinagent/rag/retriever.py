@@ -18,13 +18,13 @@ def _chunks():
 @lru_cache
 def _embedder():
     from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(config.EMBED_MODEL)
+    return SentenceTransformer(config.EMBED_MODEL, device="cpu")  # CPU: required on HF ZeroGPU
 
 
 @lru_cache
 def _reranker():
     from sentence_transformers import CrossEncoder
-    return CrossEncoder(config.RERANK_MODEL)
+    return CrossEncoder(config.RERANK_MODEL, device="cpu")
 
 
 @lru_cache
