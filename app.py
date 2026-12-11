@@ -48,9 +48,10 @@ with gr.Blocks(title="ClinAgent") as demo:
                 "**Synthetic data only. Decision support, not a coverage determination.**")
     with gr.Row():
         with gr.Column():
-            pick = gr.Dropdown([c["case_id"] for c in CASES], label="Sample case")
-            order = gr.Textbox(label="Order")
-            note = gr.Textbox(label="Clinical note", lines=10)
+            first = CASES[0] if CASES else {"case_id": None, "order": "", "note": ""}
+            pick = gr.Dropdown([c["case_id"] for c in CASES], value=first["case_id"], label="Sample case")
+            order = gr.Textbox(label="Order", value=first["order"])
+            note = gr.Textbox(label="Clinical note", lines=10, value=first["note"])
             btn = gr.Button("Review", variant="primary")
         with gr.Column(scale=2):
             result = gr.Markdown()
